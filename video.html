@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Call - Islamic Debate Platform</title>
+    <link rel="stylesheet" href="assets/styles/main.css" />
+    <link rel="stylesheet" href="assets/styles/video.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-flex">
+        <a href="index.html" class="logo">
+          <img src="assets/images/logo.png" alt="Islamic Debate Logo" />
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="rules.html">Rules</a>
+          <a href="logout.html">Logout</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Video Call Section -->
+    <section class="video-section container">
+      <div class="video-container">
+        <video id="remoteVideo" autoplay playsinline></video>
+        <video id="localVideo" autoplay playsinline muted></video>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="btnMute" class="btn-mic" title="Mute/Unmute">
+          <img src="assets/images/icons/mic.png" alt="Mute" />
+        </button>
+        <button id="btnCamera" class="btn-camera" title="Toggle Camera">
+          <img src="assets/images/icons/video-off.png" alt="Camera" />
+        </button>
+        <button id="btnEnd" class="end-call" title="End Call">
+          <img src="assets/images/icons/phone-off.png" alt="End Call" />
+        </button>
+      </div>
+    </section>
+
+    <aside class="chat-panel" id="chatPanel">
+      <div class="resize-handle" id="resizeHandle"></div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg other">
+            Assalamu Alaikum! Ready to start the debate?
+          </div>
+          <div class="msg me">
+            Wa Alaikum Assalam! Yes, let's begin Insha’Allah.
+          </div>
+          <div class="msg other">
+            Alright. Today's topic is about the importance of sincerity in
+            Dawah.
+          </div>
+          <div class="msg me">
+            Great choice! I believe sincerity is the foundation of all good
+            deeds.
+          </div>
+          <div class="msg other">
+            Assalamu Alaikum! Ready to start the debate?
+          </div>
+          <div class="msg me">
+            Wa Alaikum Assalam! Yes, let's begin Insha’Allah.
+          </div>
+          <div class="msg other">
+            Alright. Today's topic is about the importance of sincerity in
+            Dawah.
+          </div>
+          <div class="msg me">
+            Great choice! I believe sincerity is the foundation of all good
+            deeds.
+          </div>
+          <div class="msg other">
+            Assalamu Alaikum! Ready to start the debate?
+          </div>
+          <div class="msg me">
+            Wa Alaikum Assalam! Yes, let's begin Insha’Allah.
+          </div>
+          <div class="msg other">
+            Alright. Today's topic is about the importance of sincerity in
+            Dawah.
+          </div>
+          <div class="msg me">
+            Great choice! I believe sincerity is the foundation of all good
+            deeds.
+          </div>
+          <div class="msg other">
+            Assalamu Alaikum! Ready to start the debate?
+          </div>
+          <div class="msg me">
+            Wa Alaikum Assalam! Yes, let's begin Insha’Allah.
+          </div>
+          <div class="msg other">
+            Alright. Today's topic is about the importance of sincerity in
+            Dawah.
+          </div>
+          <div class="msg me">
+            Great choice! I believe sincerity is the foundation of all good
+            deeds.
+          </div>
+          <div class="msg other">
+            Assalamu Alaikum! Ready to start the debate?
+          </div>
+          <div class="msg me">
+            Wa Alaikum Assalam! Yes, let's begin Insha’Allah.
+          </div>
+          <div class="msg other">
+            Alright. Today's topic is about the importance of sincerity in
+            Dawah.
+          </div>
+          <div class="msg me">
+            Great choice! I believe sincerity is the foundation of all good
+            deeds.
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input">
+        <input type="text" id="chatText" placeholder="Type a message..." />
+        <button id="sendMsg">➤</button>
+      </div>
+    </aside>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>© 2025 Islamic Debate Platform - All Rights Reserved</p>
+      </div>
+    </footer>
+
+    <!-- JS -->
+    <script>
+      // Video preview (Local stream)
+      async function startVideo() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: true,
+          });
+          document.getElementById('localVideo').srcObject = stream;
+        } catch (err) {
+          alert('Camera/Microphone access denied!');
+        }
+      }
+      startVideo();
+
+      // Button actions (frontend only)
+      document.getElementById('btnMute').onclick = function () {
+        alert('Mute/Unmute feature will work after backend integration.');
+      };
+      document.getElementById('btnCamera').onclick = function () {
+        alert('Camera toggle will work after backend integration.');
+      };
+      document.getElementById('btnEnd').onclick = function () {
+        window.location.href = 'index.html';
+      };
+
+      // chat-penal can resizable
+      const chatPanel = document.getElementById('chatPanel');
+      const handle = document.getElementById('resizeHandle');
+
+      let isResizing = false;
+
+      handle.addEventListener('mousedown', function (e) {
+        isResizing = true;
+        document.body.style.userSelect = 'none'; // prevent text selection
+      });
+
+      document.addEventListener('mousemove', function (e) {
+        if (!isResizing) return;
+        const newWidth = window.innerWidth - e.clientX;
+        if (newWidth > 200 && newWidth < 500) {
+          chatPanel.style.width = newWidth + 'px';
+        }
+      });
+
+      document.addEventListener('mouseup', function () {
+        isResizing = false;
+        document.body.style.userSelect = 'auto';
+      });
+    </script>
+  </body>
+</html>
